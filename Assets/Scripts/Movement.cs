@@ -8,10 +8,12 @@ public class Movement : MonoBehaviour
     [SerializeField] float thrustStrength = 10f;
     [SerializeField] float rotationStrength = 100f;
     Rigidbody rb;
+    AudioSource audioSource;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        audioSource = GetComponent<AudioSource>();
     }
 
 
@@ -31,7 +33,6 @@ public class Movement : MonoBehaviour
     {
         ProcessThrust();
         ProcessRotation();
-
     }
 
     private void ProcessThrust()
@@ -40,6 +41,11 @@ public class Movement : MonoBehaviour
         {
             rb.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
             Debug.Log("Thrusting");
+            PlayAudio();
+        }
+        else
+        {
+            StopAudio();
         }
     }
 
@@ -58,10 +64,24 @@ public class Movement : MonoBehaviour
 
     private void ApplyRotation(float rotationThisFrame)
     {
+        rb.freezeRotation = true;
         transform.Rotate(Vector3.forward * rotationThisFrame * Time.fixedDeltaTime);
+        rb.freezeRotation = false;
     }
 
+    private void PlayAudio()
+    {
+        if (!audioSource.isPlaying)
+        {
+            audioSource.Play();
+        }
 
+    }
+
+    private void StopAudio()
+    {
+        audioSource.Stop();
+    }
 }
 
 
