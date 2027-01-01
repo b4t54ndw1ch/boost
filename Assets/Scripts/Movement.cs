@@ -8,6 +8,9 @@ public class Movement : MonoBehaviour
     [SerializeField] float thrustStrength = 10f;
     [SerializeField] float rotationStrength = 100f;
     [SerializeField] AudioClip mainEngineClip;
+    [SerializeField] ParticleSystem mainBoosterParticles;
+    [SerializeField] ParticleSystem leftBoosterParticles;
+    [SerializeField] ParticleSystem rightBoosterParticles;
 
     Rigidbody rb;
     AudioSource audioSource;
@@ -42,11 +45,13 @@ public class Movement : MonoBehaviour
         if (thrust.IsPressed())
         {
             rb.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
-            Debug.Log("Thrusting");
+            PlayMainParticles();
             PlayAudio();
+
         }
         else
         {
+            StopMainParticles();
             StopAudio();
         }
     }
@@ -57,10 +62,17 @@ public class Movement : MonoBehaviour
         if (rotationInput < 0)
         {
             ApplyRotation(rotationStrength);
+            PlayRightParticles();
         }
         else if (rotationInput > 0)
         {
             ApplyRotation(-rotationStrength);
+            PlayLeftParticles();
+        }
+        else
+        {
+            StopLeftParticles();
+            StopRightParticles();
         }
     }
 
@@ -84,7 +96,50 @@ public class Movement : MonoBehaviour
     {
         audioSource.Stop();
     }
+
+    private void PlayMainParticles()
+    {
+        if (!mainBoosterParticles.isPlaying)
+        {
+            mainBoosterParticles.Play();
+        }
+
+    }
+
+    private void PlayLeftParticles()
+    {
+        if (!leftBoosterParticles.isPlaying)
+        {
+            StopRightParticles();
+            leftBoosterParticles.Play();
+        }
+
+    }
+
+    private void PlayRightParticles()
+    {
+        if (!rightBoosterParticles.isPlaying)
+        {
+            StopLeftParticles();
+            rightBoosterParticles.Play();
+        }
+    }
+
+    private void StopMainParticles()
+    {
+        mainBoosterParticles.Stop();
+    }
+    private void StopLeftParticles()
+    {
+        leftBoosterParticles.Stop();
+    }
+    private void StopRightParticles()
+    {
+        rightBoosterParticles.Stop();
+    }
 }
+
+
 
 
 

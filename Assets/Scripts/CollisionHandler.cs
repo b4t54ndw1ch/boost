@@ -5,8 +5,11 @@ using UnityEngine.SceneManagement;
 public class CollisionHandler : MonoBehaviour
 {
     [SerializeField] float sceneLoadDelay = 2f;
-    [SerializeField] AudioClip crashClip;
-    [SerializeField] AudioClip levelCompleteClip;
+    [SerializeField] AudioClip crashSFX;
+    [SerializeField] AudioClip successSFX;
+    [SerializeField] ParticleSystem successParticles;
+    [SerializeField] ParticleSystem crashParticles;
+
 
     AudioSource audioSource;
 
@@ -61,20 +64,21 @@ public class CollisionHandler : MonoBehaviour
 
     private void StartCrashSequence()
     {
-        // add sfx and particles
-        StopAudio();
-        audioSource.PlayOneShot(crashClip);
+       
         DisableMovement();
-        Debug.Log("Crashed");
+        StopAudio();
+        audioSource.PlayOneShot(crashSFX);
+        crashParticles.Play();
         Invoke("ReloadLevel", sceneLoadDelay);
     }
 
     void StartSuccessSequence()
     {
-        // add sfx and particles
-        StopAudio();
-        audioSource.PlayOneShot(levelCompleteClip);
+   
         DisableMovement();
+        StopAudio();
+        audioSource.PlayOneShot(successSFX);
+        successParticles.Play();
         Debug.Log("Success");
         Invoke("LoadNextLevel", sceneLoadDelay);
     }
