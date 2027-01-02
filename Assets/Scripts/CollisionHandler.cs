@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 
 public class CollisionHandler : MonoBehaviour
@@ -9,21 +10,48 @@ public class CollisionHandler : MonoBehaviour
     [SerializeField] AudioClip successSFX;
     [SerializeField] ParticleSystem successParticles;
     [SerializeField] ParticleSystem crashParticles;
-
+    [SerializeField] InputAction loadNextLevel;
+    [SerializeField] InputAction reloadLevel;
 
     AudioSource audioSource;
 
     bool isControllable = true;
+    bool isCollidable = true;
 
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
     }
 
+    void Update()
+    {
+        RespondToDebugKeys();
+    }
+
+    void RespondToDebugKeys()
+    {
+        if (Keyboard.current.lKey.wasPressedThisFrame)
+        {
+            LoadNextLevel();
+            Debug.Log("Loading next level");
+        }
+        else if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            ReloadLevel();
+            Debug.Log("Reloading level");
+        }
+
+        if (Keyboard.current.cKey.wasPressedThisFrame)
+        {
+            isCollidable = !isCollidable;
+            Debug.Log("Collidable: " + isCollidable);
+        }
+    }
+
     private void OnCollisionEnter(Collision other)
     {
 
-        if (!isControllable) return;
+        if (!isControllable || !isCollidable) return;
 
         switch (other.gameObject.tag)
         {
@@ -64,7 +92,6 @@ public class CollisionHandler : MonoBehaviour
 
     private void StartCrashSequence()
     {
-       
         DisableMovement();
         StopAudio();
         audioSource.PlayOneShot(crashSFX);
@@ -74,7 +101,6 @@ public class CollisionHandler : MonoBehaviour
 
     void StartSuccessSequence()
     {
-   
         DisableMovement();
         StopAudio();
         audioSource.PlayOneShot(successSFX);

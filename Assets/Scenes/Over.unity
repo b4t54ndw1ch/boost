@@ -1088,6 +1088,50 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerRocket
       objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: reloadLevel.m_Name
+      value: Reload Level
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: loadNextLevel.m_Name
+      value: Load Next Level
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: turnOffCollision.m_Name
+      value: Turn Off Collision
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: reloadLevel.m_SingletonActionBindings.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: loadNextLevel.m_SingletonActionBindings.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: reloadLevel.m_SingletonActionBindings.Array.data[0].m_Id
+      value: d6b32d82-f23c-4e60-834f-bb495ecd37b8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: loadNextLevel.m_SingletonActionBindings.Array.data[0].m_Id
+      value: 0dc76d80-ead4-4539-8cd5-778f8bd95bbc
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: reloadLevel.m_SingletonActionBindings.Array.data[0].m_Path
+      value: <Keyboard>/c
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: loadNextLevel.m_SingletonActionBindings.Array.data[0].m_Path
+      value: <Keyboard>/l
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: reloadLevel.m_SingletonActionBindings.Array.data[0].m_Action
+      value: Reload Level
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064786560701480398, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
+      propertyPath: loadNextLevel.m_SingletonActionBindings.Array.data[0].m_Action
+      value: Load Next Level
+      objectReference: {fileID: 0}
     - target: {fileID: 7821821594958111471, guid: d2ecb6602c454a3438118b0052f9f5d7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10
