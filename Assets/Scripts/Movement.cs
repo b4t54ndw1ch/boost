@@ -21,17 +21,10 @@ public class Movement : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-
     private void OnEnable()
     {
         thrust.Enable();
         rotation.Enable();
-    }
-
-    private void OnDisable()
-    {
-        thrust.Disable();
-        rotation.Disable();
     }
 
     void FixedUpdate()
@@ -44,15 +37,39 @@ public class Movement : MonoBehaviour
     {
         if (thrust.IsPressed())
         {
-            rb.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
-            PlayMainParticles();
-            PlayAudio();
+            StartThrusting();
 
         }
         else
         {
-            StopMainParticles();
-            StopAudio();
+            StopThrusting();
+        }
+    }
+
+    private void StartThrusting()
+    {
+        rb.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
+        PlayMainThrust();
+        PlayMainParticles();
+    }
+
+    private void StopThrusting()
+    {
+        audioSource.Stop();
+        mainBoosterParticles.Stop();
+    }
+
+    private void PlayMainThrust()
+    {
+        if (!audioSource.isPlaying)
+            audioSource.PlayOneShot(mainEngineClip);
+    }
+
+    private void PlayMainParticles()
+    {
+        if (!mainBoosterParticles.isPlaying)
+        {
+            mainBoosterParticles.Play();
         }
     }
 
@@ -61,19 +78,34 @@ public class Movement : MonoBehaviour
         float rotationInput = rotation.ReadValue<float>();
         if (rotationInput < 0)
         {
-            ApplyRotation(rotationStrength);
-            PlayRightParticles();
+            RotateRight();
         }
         else if (rotationInput > 0)
         {
-            ApplyRotation(-rotationStrength);
-            PlayLeftParticles();
+            RotateLeft();
         }
         else
         {
-            StopLeftParticles();
-            StopRightParticles();
+            StopRotating();
         }
+    }
+
+    private void RotateRight()
+    {
+        ApplyRotation(rotationStrength);
+        PlayRightParticles();
+    }
+
+    private void RotateLeft()
+    {
+        ApplyRotation(-rotationStrength);
+        PlayLeftParticles();
+    }
+
+    private void StopRotating()
+    {
+        StopLeftParticles();
+        StopRightParticles();
     }
 
     private void ApplyRotation(float rotationThisFrame)
@@ -83,27 +115,10 @@ public class Movement : MonoBehaviour
         rb.freezeRotation = false;
     }
 
-    private void PlayAudio()
+    private void OnDisable()
     {
-        if (!audioSource.isPlaying)
-        {
-            audioSource.PlayOneShot(mainEngineClip);
-        }
-
-    }
-
-    private void StopAudio()
-    {
-        audioSource.Stop();
-    }
-
-    private void PlayMainParticles()
-    {
-        if (!mainBoosterParticles.isPlaying)
-        {
-            mainBoosterParticles.Play();
-        }
-
+        thrust.Disable();
+        rotation.Disable();
     }
 
     private void PlayLeftParticles()
@@ -113,7 +128,6 @@ public class Movement : MonoBehaviour
             StopRightParticles();
             leftBoosterParticles.Play();
         }
-
     }
 
     private void PlayRightParticles()
@@ -125,18 +139,16 @@ public class Movement : MonoBehaviour
         }
     }
 
-    private void StopMainParticles()
-    {
-        mainBoosterParticles.Stop();
-    }
     private void StopLeftParticles()
     {
         leftBoosterParticles.Stop();
     }
+
     private void StopRightParticles()
     {
         rightBoosterParticles.Stop();
     }
+
 }
 
 
